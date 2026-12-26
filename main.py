@@ -41,7 +41,11 @@ MIN_RECENT_RISE = 1.015            # still rising lately, not rolling over
 MAX_RECENT_RISE = 1.45
 
 # --- exits --------------------------------------------------------------
-STOP_RATIO = 0.82                  # -18% versus cost
+# Tightened from 0.82 to 0.85: on thin bonding curves a -18% mark rarely
+# mean-reverts before the next batch and usually gaps further, so cutting
+# at -15% preserves paper SOL for the next distinct-coin attempt instead
+# of riding a stalled curve down to the stall/max-hold exits.
+STOP_RATIO = 0.85                  # -15% versus cost
 TRAIL_ARM = 1.28                   # trailing stop arms after +28%
 TRAIL_GIVEBACK = 0.86              # exit if value falls to 86% of peak
 HARD_TAKE = 2.60                   # bank a 2.6x and move on
